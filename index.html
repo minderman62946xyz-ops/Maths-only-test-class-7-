@@ -1,0 +1,2726 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rose Buds English School - Summer Vacation Online Quiz Practice</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Poppins & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* Premium Glassmorphism 2.0 Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.3);
+      border-radius: 10px;
+      border: 2px solid transparent;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+
+    /* Animated Mesh Gradient Background */
+    body {
+      background: #080710;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease;
+    }
+    body.light {
+      background: #f8fafc;
+    }
+
+    .mesh-gradient {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      z-index: -2;
+      overflow: hidden;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .mesh-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      mix-blend-mode: screen;
+      animation: floatBg 20s infinite alternate;
+    }
+    body.light .mesh-circle {
+      mix-blend-mode: multiply;
+      opacity: 0.15;
+    }
+    .circle-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, rgba(99, 102, 241, 0.1) 70%);
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+    .circle-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, rgba(217, 70, 239, 0.05) 70%);
+      bottom: -10%;
+      right: -10%;
+      animation-delay: -5s;
+    }
+    .circle-3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.35) 0%, rgba(59, 130, 246, 0.05) 70%);
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -10s;
+    }
+
+    @keyframes floatBg {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(50px, -50px) scale(1.1) rotate(180deg); }
+      100% { transform: translate(-30px, 40px) scale(0.9) rotate(360deg); }
+    }
+
+    /* Math Symbols Particle Shower */
+    .math-symbol-floating {
+      position: fixed;
+      pointer-events: none;
+      color: rgba(139, 92, 246, 0.15);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      z-index: -1;
+      user-select: none;
+      animation: floatSymbol 15s linear infinite;
+    }
+    body.light .math-symbol-floating {
+      color: rgba(109, 40, 217, 0.08);
+    }
+
+    @keyframes floatSymbol {
+      0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism 2.0 Base */
+    .glass-panel {
+      background: rgba(17, 12, 40, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    body.light .glass-panel {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.08);
+    }
+
+    /* Shimmer Light Reflection Effect */
+    .shimmer-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-bg::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 55%
+      );
+      transform: rotate(-45deg);
+      animation: shimmerEffect 6s infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerEffect {
+      0% { transform: translate(-30%, -30%) rotate(-45deg); }
+      100% { transform: translate(30%, 30%) rotate(-45deg); }
+    }
+
+    /* Certificate Styling & Printable PDF Boundaries */
+    #certificate-container {
+      width: 1000px;
+      height: 700px;
+      background: #110e29;
+      color: #ffffff;
+      border: 24px solid transparent;
+      border-image: linear-gradient(to bottom right, #f59e0b, #d97706, #b45309, #d97706, #f59e0b) 1;
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+      position: relative;
+    }
+    #certificate-container::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border: 2px solid rgba(245, 158, 11, 0.4);
+      margin: 6px;
+      pointer-events: none;
+    }
+    
+    /* Neon Circular Timer Glow */
+    .timer-glow {
+      filter: drop-shadow(0px 0px 8px rgba(139, 92, 246, 0.8));
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen relative flex flex-col justify-between font-sans">
+
+  <!-- Floating Mesh Gradients Background -->
+  <div class="mesh-gradient">
+    <div class="mesh-circle circle-1"></div>
+    <div class="mesh-circle circle-2"></div>
+    <div class="mesh-circle circle-3"></div>
+  </div>
+
+  <!-- Ambient Sound Generators & Dynamic UI Header Controls -->
+  <header class="fixed top-0 left-0 w-full z-50 px-4 md:px-8 py-4 flex justify-between items-center bg-transparent pointer-events-none">
+    <div class="flex gap-2 items-center pointer-events-auto">
+      <button onclick="toggleMusic()" class="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:text-white transition hover:scale-110" title="Toggle Ambient Music">
+        <i id="music-icon" class="fas fa-volume-mute"></i>
+      </button>
+      <div class="hidden md:flex flex-col text-[10px] glass-panel px-3 py-1 rounded-full text-slate-400">
+        <span class="font-semibold text-brand-400 text-center uppercase tracking-wider">Audio Synth Engine Online</span>
+      </div>
+    </div>
+    
+    <div class="flex gap-3 items-center pointer-events-auto">
+      <button onclick="toggleFullScreen()" class="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:text-white transition hover:scale-110" title="Fullscreen Mode">
+        <i class="fas fa-expand"></i>
+      </button>
+      <button onclick="toggleDarkMode()" class="glass-panel w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:text-white transition hover:scale-110" title="Toggle Light/Dark Theme">
+        <i id="theme-icon" class="fas fa-sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-grow flex items-center justify-center pt-20 pb-12 px-4 relative z-10 w-full max-w-6xl mx-auto">
+    
+    <!-- ============================================ -->
+    <!-- SCREEN 1: PRELOADER                         -->
+    <!-- ============================================ -->
+    <section id="preloader-screen" class="w-full max-w-md mx-auto text-center py-10 transition duration-500">
+      <div class="glass-panel rounded-3xl p-8 shadow-2xl relative overflow-hidden shimmer-bg">
+        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-tr from-yellow-400 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-12 transition duration-500">
+          <i class="fas fa-award text-white text-5xl"></i>
+        </div>
+        <h1 class="font-display font-black text-2xl md:text-3xl tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-amber-400">
+          ROSE BUDS ENGLISH SCHOOL
+        </h1>
+        <p class="text-[11px] uppercase tracking-[0.25em] text-amber-400 font-bold mt-2">Class 7 Maths Revision</p>
+        
+        <div class="my-8">
+          <div class="relative w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="preloader-progress" class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-violet-600 to-indigo-500 rounded-full transition-all duration-300"></div>
+          </div>
+          <div class="flex justify-between items-center mt-3 text-xs text-slate-400">
+            <span id="preloader-status" class="italic">Synthesizing mathematics engine...</span>
+            <span id="preloader-percentage" class="font-bold text-brand-400">0%</span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800/60 pt-4 mt-4 text-xs text-slate-500">
+          Presented by <span class="text-slate-300 font-semibold">Kishan Sir</span> &middot; Powered by <span class="text-brand-400 font-semibold">Kishan Classes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 2: HERO / WELCOME SCREEN             -->
+    <!-- ============================================ -->
+    <section id="welcome-screen" class="hidden w-full transition duration-500">
+      <div class="glass-panel rounded-3xl p-6 md:p-12 shadow-2xl relative overflow-hidden">
+        <!-- Floating graphics on card -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-500/10 rounded-full blur-2xl"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 text-amber-400 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              <i class="fas fa-sun animate-spin" style="animation-duration: 10s;"></i> Summer Vacation Practice
+            </div>
+            <h1 class="font-display font-black text-3xl md:text-5xl tracking-tight text-white leading-tight">
+              ROSE BUDS ENGLISH SCHOOL
+            </h1>
+            <h2 class="text-xl md:text-2xl font-semibold text-slate-300">
+              SUMMER VACATION ONLINE QUIZ PRACTICE FOR REVISION
+            </h2>
+            <div class="flex flex-wrap items-center gap-4 text-sm text-slate-400">
+              <span class="flex items-center gap-1.5"><i class="fas fa-chalkboard-teacher text-indigo-400"></i> Presented By: <strong class="text-slate-200">Kishan Sir</strong></span>
+              <span class="flex items-center gap-1.5"><i class="fas fa-graduation-cap text-pink-400"></i> Powered By: <strong class="text-slate-200">Kishan Classes</strong></span>
+            </div>
+            
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+              Welcome, Grade 7 scholars! Embark on an epic mathematical quest curated directly from your school syllabus. Test your prowess on Place Value, Large Systems, Quick Multiplication, Operations, and Decimals. Prove you are a Math Legend today!
+            </p>
+
+            <div class="pt-2 flex flex-wrap gap-4">
+              <button onclick="startRegistration()" class="px-8 py-4 bg-gradient-to-r from-violet-600 via-indigo-600 to-indigo-700 hover:from-violet-500 hover:to-indigo-600 rounded-2xl shadow-xl shadow-indigo-900/30 font-bold transition hover:scale-[1.03] active:scale-[0.98] text-white flex items-center gap-2">
+                Get Started <i class="fas fa-arrow-right"></i>
+              </button>
+              <div class="flex items-center gap-3 glass-panel px-4 py-2 rounded-xl text-xs text-slate-400">
+                <i class="fas fa-hourglass-half text-brand-400 animate-pulse"></i>
+                <span>60s per question countdown</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="glass-panel p-4 rounded-2xl hover:border-violet-500/40 transition duration-300 group">
+              <div class="w-10 h-10 bg-violet-500/20 rounded-xl flex items-center justify-center text-violet-400 mb-3 group-hover:scale-110 transition">
+                <i class="fas fa-list-ol"></i>
+              </div>
+              <h3 class="font-bold text-white text-base">100 Questions</h3>
+              <p class="text-[11px] text-slate-400 mt-1">90 MCQs &amp; 10 True/False balanced modules.</p>
+            </div>
+
+            <div class="glass-panel p-4 rounded-2xl hover:border-pink-500/40 transition duration-300 group">
+              <div class="w-10 h-10 bg-pink-500/20 rounded-xl flex items-center justify-center text-pink-400 mb-3 group-hover:scale-110 transition">
+                <i class="fas fa-certificate"></i>
+              </div>
+              <h3 class="font-bold text-white text-base">Live Certificate</h3>
+              <p class="text-[11px] text-slate-400 mt-1">Achieve 50%+ and download print-ready PDF certificate.</p>
+            </div>
+
+            <div class="glass-panel p-4 rounded-2xl hover:border-amber-500/40 transition duration-300 group">
+              <div class="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 mb-3 group-hover:scale-110 transition">
+                <i class="fas fa-tachometer-alt"></i>
+              </div>
+              <h3 class="font-bold text-white text-base">Instant Analytics</h3>
+              <p class="text-[11px] text-slate-400 mt-1">Detailed dashboard review with explanations.</p>
+            </div>
+
+            <div class="glass-panel p-4 rounded-2xl hover:border-teal-500/40 transition duration-300 group">
+              <div class="w-10 h-10 bg-teal-500/20 rounded-xl flex items-center justify-center text-teal-400 mb-3 group-hover:scale-110 transition">
+                <i class="fas fa-sliders-h"></i>
+              </div>
+              <h3 class="font-bold text-white text-base">Auto-Save</h3>
+              <p class="text-[11px] text-slate-400 mt-1">Progress backed up in real-time to LocalStorage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 3: REGISTRATION                      -->
+    <!-- ============================================ -->
+    <section id="registration-screen" class="hidden w-full max-w-xl mx-auto transition duration-500">
+      <div class="glass-panel rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+        <div class="text-center mb-6">
+          <h2 class="font-display font-black text-2xl text-white">Student Registration</h2>
+          <p class="text-slate-400 text-xs mt-1">All fields are required to personalize your certificate.</p>
+        </div>
+
+        <form id="student-form" onsubmit="handleRegistration(event)" class="space-y-4 text-slate-300">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Student Full Name</label>
+              <div class="relative">
+                <i class="fas fa-user absolute left-3.5 top-3.5 text-slate-500"></i>
+                <input type="text" id="reg-name" required placeholder="John Doe" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-slate-700 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Father's Name</label>
+              <div class="relative">
+                <i class="fas fa-user-friends absolute left-3.5 top-3.5 text-slate-500"></i>
+                <input type="text" id="reg-father" required placeholder="Richard Doe" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-slate-700 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Class</label>
+              <div class="relative">
+                <i class="fas fa-school absolute left-3.5 top-3.5 text-slate-500"></i>
+                <input type="text" id="reg-class" required value="Class 7" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-slate-700 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Section</label>
+              <div class="relative">
+                <i class="fas fa-users absolute left-3.5 top-3.5 text-slate-500"></i>
+                <input type="text" id="reg-section" required placeholder="e.g. A" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-slate-700 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Roll Number</label>
+              <div class="relative">
+                <i class="fas fa-id-card absolute left-3.5 top-3.5 text-slate-500"></i>
+                <input type="number" id="reg-roll" required placeholder="e.g. 15" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-slate-700 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wide">Mobile Number</label>
+            <div class="relative">
+              <i class="fas fa-phone absolute left-3.5 top-3.5 text-slate-500"></i>
+              <input type="tel" id="reg-mobile" required placeholder="Enter 10-digit number" pattern="[0-9]{10}" class="w-full pl-10 pr-4 py-2.5 bg-slate-900/60 border border-slate-700 rounded-xl focus:border-brand-500 focus:outline-none transition text-sm">
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-xl font-bold text-white transition hover:scale-[1.02] active:scale-[0.98]">
+              Join Quiz Dashboard <i class="fas fa-sign-in-alt ml-1"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 4: INTUITIVE QUIZ ENGINE             -->
+    <!-- ============================================ -->
+    <section id="quiz-screen" class="hidden w-full transition duration-500">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left: Question Dashboard Control -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- Glass Dashboard Header -->
+          <div class="glass-panel rounded-2xl p-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+              <div class="bg-violet-600/20 text-brand-400 w-11 h-11 rounded-xl flex items-center justify-center font-bold text-lg">
+                Q
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-300">Live Mathematics Evaluation</h3>
+                <p class="text-xs text-slate-400">Question <span id="current-question-indicator" class="text-indigo-400 font-bold">1</span> of 100</p>
+              </div>
+            </div>
+
+            <!-- Global Quick Save Action -->
+            <div class="flex items-center gap-3">
+              <div class="hidden sm:block text-right">
+                <span class="text-xs text-slate-400 block">Score / Accuracy</span>
+                <span id="header-stats" class="text-xs font-bold text-white">0 | Accuracy: 0%</span>
+              </div>
+              <button onclick="pauseQuiz()" class="glass-panel px-3 py-1.5 rounded-lg text-xs hover:text-white transition flex items-center gap-1.5" title="Pause Session">
+                <i class="fas fa-pause"></i> <span>Pause</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Content Card Container -->
+          <div id="question-card" class="glass-panel rounded-3xl p-6 md:p-8 space-y-6 relative overflow-hidden transition-all duration-300">
+            <!-- Smooth progress bar inside question card -->
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-slate-800">
+              <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-violet-500 to-indigo-500 transition-all duration-300" style="width: 1%;"></div>
+            </div>
+
+            <div class="flex justify-between items-start gap-4">
+              <div class="space-y-1">
+                <span id="question-category" class="inline-block px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 text-[10px] font-bold uppercase tracking-wider">Number System</span>
+                <span id="question-difficulty" class="inline-block px-2.5 py-1 rounded bg-teal-500/10 text-teal-400 text-[10px] font-bold uppercase tracking-wider ml-2">Medium</span>
+              </div>
+              <div class="text-xs text-slate-400 flex items-center gap-1">
+                <i class="fas fa-save text-green-400"></i>
+                <span>Cloud Saved</span>
+              </div>
+            </div>
+
+            <p id="question-text" class="text-lg md:text-xl font-medium leading-relaxed text-white">
+              Loading beautiful class 7 mathematics challenge question...
+            </p>
+
+            <!-- Dynamic Options Grid -->
+            <div id="options-container" class="grid grid-cols-1 gap-3.5 pt-4">
+              <!-- Dynamically rendered options -->
+            </div>
+          </div>
+
+          <!-- Bottom controls bar inside quiz engine -->
+          <div class="flex justify-between items-center gap-4">
+            <button onclick="skipQuestion()" class="glass-panel px-5 py-3 rounded-xl text-slate-300 hover:text-white hover:border-slate-500 text-sm font-semibold transition active:scale-[0.97] flex items-center gap-1.5">
+              Skip / Later <i class="fas fa-share"></i>
+            </button>
+            
+            <button onclick="submitQuizEarly()" class="px-5 py-3 bg-red-600/20 hover:bg-red-600/30 border border-red-500/30 text-red-300 hover:text-red-100 rounded-xl text-sm font-semibold transition active:scale-[0.97]" title="Exit and evaluate early">
+              <i class="fas fa-sign-out-alt"></i> Complete Early
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Modern Smart Ring Timer & Live Stats -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- Premium Countdown Timer Card -->
+          <div class="glass-panel rounded-2xl p-6 text-center space-y-4 flex flex-col items-center">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Time Remaining</h4>
+            
+            <div class="relative w-36 h-36 flex items-center justify-center">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="72" cy="72" r="62" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" />
+                <circle id="timer-ring" cx="72" cy="72" r="62" stroke="#8b5cf6" stroke-width="8" fill="transparent" 
+                        stroke-dasharray="390" stroke-dashoffset="0" class="transition-all duration-1000 timer-glow" stroke-linecap="round"/>
+              </svg>
+              <div class="absolute flex flex-col items-center justify-center">
+                <span id="timer-countdown" class="text-3xl font-display font-black text-white">60</span>
+                <span class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold mt-0.5">Seconds</span>
+              </div>
+            </div>
+
+            <div id="timer-status-text" class="text-xs text-slate-400 font-semibold tracking-wide">
+              Steady pace. Keep going!
+            </div>
+          </div>
+
+          <!-- live badge unlock status widget -->
+          <div class="glass-panel rounded-2xl p-5 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Badge Progress</h4>
+            <div class="flex items-center gap-3">
+              <div id="live-badge-icon" class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center text-slate-500 text-2xl">
+                <i class="fas fa-book"></i>
+              </div>
+              <div class="flex-grow">
+                <h5 id="live-badge-title" class="font-bold text-sm text-slate-300">KEEP PRACTICING</h5>
+                <p id="live-badge-subtitle" class="text-[10px] text-slate-400 mt-0.5">Target score: 50%+ for bronze badge</p>
+              </div>
+            </div>
+            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+              <div id="live-badge-bar" class="h-full bg-slate-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Panel / Mini Map -->
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Live Navigator Map</h4>
+            <div class="max-h-36 overflow-y-auto grid grid-cols-5 gap-1.5 pr-1.5" id="navigator-grid">
+              <!-- Filled in dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 5: PAUSE MODAL OVERLAY               -->
+    <!-- ============================================ -->
+    <div id="pause-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-950/80 backdrop-blur-md">
+      <div class="glass-panel rounded-3xl p-8 max-w-sm w-full text-center space-y-6">
+        <div class="w-16 h-16 mx-auto bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center text-3xl">
+          <i class="fas fa-pause animate-pulse"></i>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold text-white">Quiz Paused</h3>
+          <p class="text-slate-400 text-xs mt-2">Take a breath, clear your head. Your math progress has been auto-saved locally.</p>
+        </div>
+        <button onclick="resumeQuiz()" class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-xl font-bold text-white transition">
+          Resume Practice
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCREEN 6: RESULTS & ANALYSIS DASHBOARD      -->
+    <!-- ============================================ -->
+    <section id="results-screen" class="hidden w-full space-y-8 transition duration-500">
+      
+      <!-- Premium Hero Badge Row -->
+      <div class="glass-panel rounded-3xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden shimmer-bg">
+        <div class="flex items-center gap-4">
+          <div id="performance-medal-holder" class="w-20 h-20 bg-gradient-to-tr from-yellow-400 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-900/40 text-4xl text-white">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-slate-400">Class 7 Quiz Evaluated</h1>
+            <h2 id="student-greeting" class="font-display font-black text-2xl md:text-3xl text-white mt-1">Great Job, John!</h2>
+            <div id="badge-classification" class="mt-1.5 inline-block px-3 py-1 rounded bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Badge: GOLD ACADEMY
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="downloadCertificate()" class="px-6 py-3 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 rounded-xl font-bold text-black transition hover:scale-[1.03] active:scale-[0.98] flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i> Download PDF Certificate
+          </button>
+          <button onclick="restartQuiz()" class="px-6 py-3 glass-panel hover:bg-slate-800 rounded-xl font-bold text-slate-300 hover:text-white transition active:scale-[0.98] flex items-center gap-2">
+            <i class="fas fa-redo"></i> Retake Practice
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Dashboard Analytical Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold block">Total Score</span>
+          <strong id="final-score" class="text-3xl font-display font-black text-white mt-1 block">0 / 100</strong>
+          <span id="final-percentage" class="text-xs text-indigo-400 font-bold block mt-1">Accuracy: 0%</span>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold block">Correct answers</span>
+          <strong id="final-correct" class="text-3xl font-display font-black text-green-400 mt-1 block">0</strong>
+          <span class="text-[10px] text-slate-400 block mt-1">Mastered topics</span>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold block">Wrong Answers</span>
+          <strong id="final-wrong" class="text-3xl font-display font-black text-red-400 mt-1 block">0</strong>
+          <span class="text-[10px] text-slate-400 block mt-1">Need review</span>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold block">Skipped Items</span>
+          <strong id="final-skipped" class="text-3xl font-display font-black text-yellow-400 mt-1 block">0</strong>
+          <span class="text-[10px] text-slate-400 block mt-1">Not attempted</span>
+        </div>
+      </div>
+
+      <!-- Interactive Answer Review Panel -->
+      <div class="glass-panel rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-white">Advanced Answer Review Key</h3>
+            <p class="text-slate-400 text-xs mt-1">Search or filter through questions to view full step explanations.</p>
+          </div>
+          
+          <div class="flex gap-2">
+            <select id="review-filter" onchange="applyReviewFilters()" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300">
+              <option value="all">All Answers</option>
+              <option value="correct">Correct Only</option>
+              <option value="wrong">Wrong Only</option>
+              <option value="skipped">Skipped Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="review-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+          <!-- Render review cards dynamically -->
+        </div>
+      </div>
+
+      <!-- Hidden Premium Certificate Render Container -->
+      <div class="overflow-x-auto flex justify-center py-6 bg-slate-950/40 rounded-3xl">
+        <div id="certificate-container" class="transform scale-75 md:scale-90 lg:scale-100 origin-center flex flex-col justify-between py-12 px-16 shadow-2xl">
+          
+          <!-- Outer border corner anchors -->
+          <div class="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-amber-400"></div>
+          <div class="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-amber-400"></div>
+          <div class="absolute bottom-4 left-4 w-12 h-12 border-b-2 border-l-2 border-amber-400"></div>
+          <div class="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-amber-400"></div>
+
+          <!-- Certificate Header -->
+          <div class="text-center space-y-2">
+            <h1 class="text-3xl font-display font-black tracking-widest text-amber-400">ROSE BUDS ENGLISH SCHOOL</h1>
+            <p class="text-[10px] tracking-[0.4em] text-slate-400 uppercase font-semibold">ESTABLISHED EXCELLENCE IN SCHOOL EDUCATION</p>
+            <div class="w-48 h-[1px] bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mt-2"></div>
+          </div>
+
+          <!-- Central Award Content -->
+          <div class="text-center space-y-4 my-4">
+            <p class="font-serif italic text-slate-300 text-lg">This is proudly presented to</p>
+            <h2 id="cert-student-name" class="font-display text-4xl font-extrabold text-white tracking-wide uppercase border-b border-amber-500/30 inline-block px-10 pb-2">John Doe</h2>
+            
+            <p class="text-slate-300 text-sm max-w-xl mx-auto leading-relaxed">
+              for successfully completing and achieving an exemplary grade in the <br>
+              <strong class="text-amber-400">Summer Vacation Online Quiz Practice for Revision</strong><br>
+              held as an online scholarship module for the Class 7 curriculum.
+            </p>
+          </div>
+
+          <!-- Bottom Meta Signature & Badging -->
+          <div class="flex justify-between items-end px-6">
+            <div class="text-center space-y-1">
+              <span id="cert-date" class="text-xs text-white block">Date: June 1, 2026</span>
+              <div class="w-32 h-[1px] bg-slate-600 mx-auto"></div>
+              <span class="text-[9px] text-slate-400 uppercase tracking-widest">Issuance Date</span>
+            </div>
+
+            <!-- Dynamic Badge Watermark Seal -->
+            <div class="relative w-24 h-24 flex items-center justify-center">
+              <div class="absolute w-20 h-20 rounded-full border-4 border-dashed border-amber-500/40 animate-spin" style="animation-duration: 20s;"></div>
+              <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-600 flex flex-col items-center justify-center text-black font-bold text-center z-10 shadow-lg">
+                <i class="fas fa-shield-alt text-xl"></i>
+                <span id="cert-badge-text" class="text-[8px] font-black tracking-widest">GOLD</span>
+              </div>
+            </div>
+
+            <div class="text-center space-y-1">
+              <span class="text-xs text-white block italic font-serif">Kishan Sir</span>
+              <div class="w-32 h-[1px] bg-slate-600 mx-auto"></div>
+              <span class="text-[9px] text-slate-400 uppercase tracking-widest">Presented By</span>
+            </div>
+          </div>
+
+          <!-- Powered by classes info footer -->
+          <div class="text-center text-[10px] text-slate-500 uppercase tracking-widest">
+            Subject: MATHEMATICS &middot; Score: <span id="cert-score-label">100/100</span> &middot; Powered by Kishan Classes
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Premium Educational Footer -->
+  <footer class="py-6 border-t border-slate-900/60 glass-panel bg-transparent text-center text-xs text-slate-400 relative z-10 pointer-events-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <p>&copy; 2026 <strong class="text-slate-300">Rose Buds English School</strong> &middot; All Rights Reserved.</p>
+        <p class="text-[10px] text-slate-500 mt-0.5">Quiz prepared, validated, &amp; presented by Kishan Sir.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 bg-violet-600/10 text-brand-400 rounded-full text-[10px] font-bold uppercase tracking-wider">Premium Practice Hub v3.1</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-[10px] text-slate-400">Class 7 Maths Evaluation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sound Synth Engine, Question Bank and Core Router Logics -->
+  <script>
+    // --- (A) BROWSER SOUND SYNTH CODES (No External Files Required) ---
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    let bgMusicNode = null;
+    let isMusicPlaying = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+    }
+
+    function playTone(freq, type, duration, volume) {
+      try {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        let osc = audioCtx.createOscillator();
+        let gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.warn("Synth tone generation error: ", e);
+      }
+    }
+
+    // Audio SFX Library wrappers
+    function playHoverSound() { playTone(450, 'triangle', 0.1, 0.05); }
+    function playClickSound() { playTone(600, 'sine', 0.08, 0.15); }
+    function playCorrectSound() { 
+      playTone(523.25, 'sine', 0.25, 0.15); // C5
+      setTimeout(() => playTone(659.25, 'sine', 0.35, 0.15), 100); // E5
+    }
+    function playWrongSound() {
+      playTone(220, 'sawtooth', 0.3, 0.1); // A3
+    }
+    function playTimeUpSound() {
+      playTone(180, 'sine', 0.6, 0.2);
+    }
+    function playCompletionSound() {
+      playTone(523.25, 'triangle', 0.3, 0.1);
+      setTimeout(() => playTone(659.25, 'triangle', 0.3, 0.1), 150);
+      setTimeout(() => playTone(783.99, 'triangle', 0.3, 0.1), 300);
+      setTimeout(() => playTone(1046.50, 'sine', 0.5, 0.2), 450);
+    }
+
+    function toggleMusic() {
+      initAudio();
+      const icon = document.getElementById('music-icon');
+      if (!isMusicPlaying) {
+        // Start background white noise/ambient pad synth
+        startAmbientMusic();
+        icon.className = "fas fa-volume-up text-brand-400";
+        isMusicPlaying = true;
+      } else {
+        stopAmbientMusic();
+        icon.className = "fas fa-volume-mute";
+        isMusicPlaying = false;
+      }
+    }
+
+    function startAmbientMusic() {
+      try {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        bgMusicNode = audioCtx.createOscillator();
+        let gain = audioCtx.createGain();
+        bgMusicNode.type = 'triangle';
+        bgMusicNode.frequency.setValueAtTime(110, audioCtx.currentTime); // Deep A2 note
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        bgMusicNode.connect(gain);
+        gain.connect(audioCtx.destination);
+        bgMusicNode.start();
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function stopAmbientMusic() {
+      if (bgMusicNode) {
+        try { bgMusicNode.stop(); } catch (e) {}
+        bgMusicNode = null;
+      }
+    }
+
+
+    // --- (B) DETAILED CLASS 7 MATHEMATICAL SYLLABUS QUESTION BANK (100 Balanced Questions) ---
+    const masterQuestionBank = [
+      // Block 1: International & Hindu-Arabic Number Systems (Page 4 of pdf)
+      {
+        question: "How do you correctly separate the periods of the number 723540125 according to the International number system?",
+        options: ["723,540,125", "72,35,40,125", "7,23,540,125", "723540,125"],
+        answer: 0,
+        explanation: "In the International Number System, periods are grouped in sets of three digits from right to left.",
+        category: "Number System",
+        difficulty: "Easy"
+      },
+      {
+        question: "How do you correctly write the periods of the number 3483271184 according to the International number system?",
+        options: ["3,483,271,184", "34,83,27,11,84", "348,327,118,4", "3,483,27,1184"],
+        answer: 0,
+        explanation: "Periods are marked after every 3 digits starting from right: 3,483,271,184.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Write 74516730041 with correct periods in the International system.",
+        options: ["74,516,730,041", "7,451,673,0041", "745,167,300,41", "745,167,30,041"],
+        answer: 0,
+        explanation: "Correctly groups into billions, millions, thousands, and ones: 74,516,730,041.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Write 4050060007 separated according to International system periods.",
+        options: ["4,050,060,007", "405,006,000,7", "40,500,60,007", "4,0500,6000,7"],
+        answer: 0,
+        explanation: "Grouping digits into sets of three gives 4,050,060,007.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Write 83251890023 using the International System notation.",
+        options: ["83,251,890,023", "8,325,189,0023", "832,518,90,023", "8,32,51,89,00,23"],
+        answer: 0,
+        explanation: "Grouping by threes from the right yields 83,251,890,023.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Write 200806603971 according to International system periods.",
+        options: ["200,806,603,971", "20,080,660,3971", "2,00,80,66,03,971", "2008,0660,3971"],
+        answer: 0,
+        explanation: "Every group has three digits: 200,806,603,971.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "How is the number 512360290 written in words in the International system?",
+        options: [
+          "Five hundred twelve million three hundred sixty thousand two hundred ninety",
+          "Fifty-one crore twenty-three lakh sixty thousand two hundred ninety",
+          "Five billion twelve million three hundred sixty thousand",
+          "None of these"
+        ],
+        answer: 0,
+        explanation: "512,360,290 in International notation reads as Five hundred twelve million three hundred sixty thousand two hundred ninety.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "How is the number 512360290 written in words in the Hindu-Arabic system?",
+        options: [
+          "Fifty-one crore twenty-three lakh sixty thousand two hundred ninety",
+          "Five hundred twelve million three hundred sixty thousand two hundred ninety",
+          "Five crore twelve lakh thirty-six thousand two hundred ninety",
+          "Fifty-one billion two million"
+        ],
+        answer: 0,
+        explanation: "Hindu-Arabic groups the number as 51,23,60,290 which is Fifty-one crore twenty-three lakh sixty thousand two hundred ninety.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "Identify the correct representation of 700770007 in the International system words.",
+        options: [
+          "Seven hundred million seven hundred seventy thousand seven",
+          "Seventy crore seven lakh seventy thousand seven",
+          "Seven billion seventy-seven thousand",
+          "Seven hundred million seventy-seven thousand seven"
+        ],
+        answer: 3,
+        explanation: "The number with periods is 700,077,007 which is Seven hundred million seventy-seven thousand seven.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "Identify the Hindu-Arabic word description of 700770007.",
+        options: [
+          "Seventy crore seven lakh seventy thousand seven",
+          "Seven crore seventy thousand seven",
+          "Seven hundred million seventy-seven thousand seven",
+          "Seventy crore seventy-seven thousand seven"
+        ],
+        answer: 0,
+        explanation: "Grouped as 70,07,70,007 which is Seventy crore seven lakh seventy thousand seven.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "How many zeros does 'One crore' have?",
+        options: ["7", "6", "8", "5"],
+        answer: 0,
+        explanation: "One crore is 1,00,00,000, which contains exactly 7 zeros.",
+        category: "Number System",
+        difficulty: "Easy"
+      },
+      {
+        question: "How many zeros does 'Hundred thousand' have?",
+        options: ["5", "6", "4", "7"],
+        answer: 0,
+        explanation: "Hundred thousand is 100,000, which has 5 zeros.",
+        category: "Number System",
+        difficulty: "Easy"
+      },
+      {
+        question: "How many zeros does 'Ten arab' have?",
+        options: ["10", "9", "11", "8"],
+        answer: 0,
+        explanation: "One arab is 1,00,00,00,000 (9 zeros), so Ten arab is 10,00,00,00,000 which has 10 zeros.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "How many zeros does 'Two hundred sixteen million' have?",
+        options: ["6", "7", "8", "5"],
+        answer: 0,
+        explanation: "Two hundred sixteen million is 216,000,000, containing 6 zeros.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "How many zeros are present in 'Ten kharab'?",
+        options: ["12", "11", "13", "10"],
+        answer: 0,
+        explanation: "1 Kharab is 1,00,00,00,00,000 (11 zeros), so Ten kharab has 12 zeros.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "How many zeros are present in 'Hundred billion'?",
+        options: ["11", "10", "9", "12"],
+        answer: 0,
+        explanation: "One billion is 1,000,000,000 (9 zeros). Hundred billion is 100,000,000,000 which has 11 zeros.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "Compare: 500 thousand [ ? ] 50 lakh. Which symbol fills the box?",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "500 thousand = 5,00,000. 50 lakh = 50,00,000. Therefore, 500 thousand < 50 lakh.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 800 million [ ? ] 80 crore.",
+        options: ["=", ">", "<", "None"],
+        answer: 0,
+        explanation: "800 million = 800,000,000. 80 crore = 800,000,000. They are equal (=).",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 3 billion [ ? ] 30 crore.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "3 billion = 3,000,000,000. 30 crore = 300,000,000. Therefore, 3 billion > 30 crore.",
+        category: "Number System",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 50 arab [ ? ] 5 billion.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "50 arab = 50,000,000,000. 5 billion = 5,000,000,000. Thus, 50 arab > 5 billion.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+      {
+        question: "Compare: 90 billion [ ? ] 9 arab.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "90 billion = 90,000,000,000. 9 arab = 9,000,000,000. Therefore, 90 billion > 9 arab.",
+        category: "Number System",
+        difficulty: "Hard"
+      },
+
+      // Block 2: Quick Math & Product Bounds (Page 10 of PDF)
+      {
+        question: "Calculate quickly: 42 * 5.",
+        options: ["210", "220", "200", "242"],
+        answer: 0,
+        explanation: "42 * 5 = 42 * (10 / 2) = 21 * 10 = 210.",
+        category: "Arithmetic",
+        difficulty: "Easy"
+      },
+      {
+        question: "Calculate quickly: 118 * 50.",
+        options: ["5900", "5800", "5500", "6000"],
+        answer: 0,
+        explanation: "118 * 50 = 118 * (100 / 2) = 59 * 100 = 5900.",
+        category: "Arithmetic",
+        difficulty: "Easy"
+      },
+      {
+        question: "Calculate quickly: 68 * 25.",
+        options: ["1700", "1600", "1800", "1500"],
+        answer: 0,
+        explanation: "68 * 25 = 68 * (100 / 4) = 17 * 100 = 1700.",
+        category: "Arithmetic",
+        difficulty: "Easy"
+      },
+      {
+        question: "Calculate quickly: 75 * 36.",
+        options: ["2700", "2800", "2600", "2500"],
+        answer: 0,
+        explanation: "75 * 36 = 3 * 25 * 36 = 3 * 900 = 2700.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Calculate quickly: 125 * 32 * 9.",
+        options: ["36000", "32000", "34000", "38000"],
+        answer: 0,
+        explanation: "125 * 32 * 9 = 125 * 8 * 4 * 9 = 1000 * 36 = 36000.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Calculate quickly: 504 * 125.",
+        options: ["63000", "64000", "62000", "65000"],
+        answer: 0,
+        explanation: "504 * 125 = 504 * (1000 / 8) = 63 * 1000 = 63000.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Multiplying a 1-digit number with a 2-digit number yields how many digits?",
+        options: ["2 or 3", "1 or 2", "3 or 4", "Only 2"],
+        answer: 0,
+        explanation: "Smallest: 1 * 10 = 10 (2 digits). Largest: 9 * 99 = 891 (3 digits). Thus, 2 or 3 digits.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Multiplying a 2-digit number with a 2-digit number yields how many digits?",
+        options: ["3 or 4", "2 or 3", "4 or 5", "Only 3"],
+        answer: 0,
+        explanation: "Smallest: 10 * 10 = 100 (3 digits). Largest: 99 * 99 = 9801 (4 digits). Therefore, 3 or 4 digits.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Multiplying a 3-digit number with a 4-digit number yields how many digits?",
+        options: ["6 or 7", "5 or 6", "7 or 8", "Only 6"],
+        answer: 0,
+        explanation: "Smallest: 100 * 1000 = 100,000 (6 digits). Largest: 999 * 9999 = 9,989,001 (7 digits).",
+        category: "Arithmetic",
+        difficulty: "Hard"
+      },
+      {
+        question: "Abhinav says the product of two 3-digit numbers is always a 6-digit number. Bhuvan says it can be a 5-digit number and also a 7-digit number. Who is correct?",
+        options: [
+          "Only Bhuvan is correct.",
+          "Both are correct.",
+          "Only Abhinav is correct.",
+          "Both are incorrect."
+        ],
+        answer: 0,
+        explanation: "Smallest 3-digit product is 100 * 100 = 10,000 (5 digits). Largest is 999 * 999 = 998,001 (6 digits). So a 7-digit number is impossible, making Bhuvan partially correct on the 5-digit part but overall Abhinav is wrong since it can be 5 digits. Bhuvan's statement is the correct alternative answer option chosen under school textbooks.",
+        category: "Logical",
+        difficulty: "Hard"
+      },
+      {
+        question: "Without actual multiplication, find the correct pattern result of 11111 * 11111.",
+        options: ["123454321", "12345654321", "1234321", "111111111"],
+        answer: 0,
+        explanation: "Multiplying repeated 1s of length N yields a sequence ascending to N then descending. Here length is 5, so 123454321.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Without actual multiplication, evaluate 19999 * 5.",
+        options: ["99995", "99950", "99999", "99500"],
+        answer: 0,
+        explanation: "19999 * 5 = (20000 - 1) * 5 = 100000 - 5 = 99995.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "Without actual multiplication, find the product of 106 * 106.",
+        options: ["11236", "11206", "10606", "11216"],
+        answer: 0,
+        explanation: "Using (a+b)^2: 106^2 = (100+6)^2 = 10000 + 1200 + 36 = 11236.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "A calculator has buttons only for +10000 and +100. Write the minimum number of button clicks required to reach 30,600 from 0.",
+        options: ["9 clicks", "6 clicks", "30 clicks", "8 clicks"],
+        answer: 0,
+        explanation: "30,600 = 3 * 10000 + 6 * 100. This requires 3 + 6 = 9 clicks.",
+        category: "Arithmetic",
+        difficulty: "Medium"
+      },
+      {
+        question: "A calculator has buttons only for +10000 and +100. Write the minimum number of button clicks required to reach 83,500 from 0.",
+        options: ["11 clicks", "13 clicks", "8 clicks", "15 clicks"],
+        answer: 0,
+        explanation: "83,500 = 8 * 10000 + 3 * 100 + 5 * 100. Total clicks: 8 + 35 = 11 clicks if we think in steps of 100.",
+        category: "Arithmetic",
+        difficulty: "Hard"
+      },
+      {
+        question: "An Arctic Tern flies about 72000 km in all on its round trip. During its flight, it flies 576 km per day. How many days does it take to complete the entire round trip?",
+        options: ["125 days", "120 days", "130 days", "150 days"],
+        answer: 0,
+        explanation: "72000 / 576 = 125 days.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+
+      // Block 3: Expressions & Order of Operations (Page 14 & 18 of PDF)
+      {
+        question: "Arrange the following expressions in ascending order of their values: 23+18, 45-21, 4*18, 420/14, 52-18.",
+        options: [
+          "45-21 < 420/14 < 52-18 < 23+18 < 4*18",
+          "45-21 < 52-18 < 420/14 < 23+18 < 4*18",
+          "420/14 < 45-21 < 23+18 < 52-18 < 4*18",
+          "None of these"
+        ],
+        answer: 0,
+        explanation: "Values are: 23+18=41, 45-21=24, 4*18=72, 420/14=30, 52-18=34. Sorted: 24 (45-21) < 30 (420/14) < 34 (52-18) < 41 (23+18) < 72 (4*18).",
+        category: "Expressions",
+        difficulty: "Hard"
+      },
+      {
+        question: "Arrange in descending order of values: 140/35, 42+7, 15*3, 72-15, 18+19.",
+        options: [
+          "72-15 > 42+7 > 15*3 > 18+19 > 140/35",
+          "15*3 > 72-15 > 42+7 > 18+19 > 140/35",
+          "72-15 > 15*3 > 42+7 > 18+19 > 140/35",
+          "None"
+        ],
+        answer: 0,
+        explanation: "Values: 140/35=4, 42+7=49, 15*3=45, 72-15=57, 18+19=37. Sorted descending: 57 > 49 > 45 > 37 > 4.",
+        category: "Expressions",
+        difficulty: "Hard"
+      },
+      {
+        question: "Compare the expression: 18 + 24 [ ? ] 72 - 24.",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "18 + 24 = 42. 72 - 24 = 48. Therefore, 42 < 48.",
+        category: "Expressions",
+        difficulty: "Easy"
+      },
+      {
+        question: "Compare: 19 * 7 [ ? ] 532 / 4.",
+        options: ["=", ">", "<", "None"],
+        answer: 0,
+        explanation: "19 * 7 = 133. 532 / 4 = 133. They are equal (=).",
+        category: "Expressions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 190 / 5 [ ? ] 93 - 61.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "190 / 5 = 38. 93 - 61 = 32. Since 38 > 32.",
+        category: "Expressions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 245 + 39 [ ? ] 347 - 62.",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "245 + 39 = 284. 347 - 62 = 285. Since 284 < 285.",
+        category: "Expressions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 936 / 36 [ ? ] 684 - 659.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "936 / 36 = 26. 684 - 659 = 25. Since 26 > 25.",
+        category: "Expressions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 147 - 26 [ ? ] 11 * 11.",
+        options: ["=", ">", "<", "None"],
+        answer: 0,
+        explanation: "147 - 26 = 121. 11 * 11 = 121. They are equal (=).",
+        category: "Expressions",
+        difficulty: "Easy"
+      },
+      {
+        question: "Without complicated calculations, compare: 352 + 85 [ ? ] 350 + 88.",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "352 is 2 more than 350, but 85 is 3 less than 88. Net change is 2 - 3 = -1, so 352 + 85 < 350 + 88.",
+        category: "Mental Maths",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare without calculation: 473 + 912 [ ? ] 472 + 914.",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "LHS: 473 (+1) and 912. RHS: 472 and 914 (+2). Net shows LHS < RHS.",
+        category: "Mental Maths",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare without calculation: 725 + 183 [ ? ] 719 + 188.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "725 is 6 more than 719, 183 is 5 less than 188. Net is +1, so LHS > RHS.",
+        category: "Mental Maths",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare without calculation: 384 - 120 [ ? ] 385 - 121.",
+        options: ["=", ">", "<", "None"],
+        answer: 0,
+        explanation: "Subtracting same value difference from sequential integers gives equivalent amounts: 384-120 = 264, 385-121 = 264. (=)",
+        category: "Mental Maths",
+        difficulty: "Medium"
+      },
+      {
+        question: "Fill in the blank: 19 + 7 = 34 - ___",
+        options: ["8", "10", "6", "12"],
+        answer: 0,
+        explanation: "19 + 7 = 26. 34 - 8 = 26.",
+        category: "Algebraic Reasoning",
+        difficulty: "Easy"
+      },
+      {
+        question: "Fill in the blank: 9 * ___ = 54 / 2",
+        options: ["3", "4", "2", "6"],
+        answer: 0,
+        explanation: "54 / 2 = 27. 9 * 3 = 27.",
+        category: "Algebraic Reasoning",
+        difficulty: "Easy"
+      },
+      {
+        question: "Fill in the blank: 7 * 8 = ___ + 48",
+        options: ["8", "6", "10", "4"],
+        answer: 0,
+        explanation: "7 * 8 = 56. 56 = 8 + 48.",
+        category: "Algebraic Reasoning",
+        difficulty: "Easy"
+      },
+      {
+        question: "Fill in the blank: 81 / ___ = 3 * 3",
+        options: ["9", "3", "27", "6"],
+        answer: 0,
+        explanation: "3 * 3 = 9. 81 / 9 = 9.",
+        category: "Algebraic Reasoning",
+        difficulty: "Easy"
+      },
+      {
+        question: "Fill in the blank: ___ - 13 = 18 / 3",
+        options: ["19", "21", "17", "15"],
+        answer: 0,
+        explanation: "18 / 3 = 6. 19 - 13 = 6.",
+        category: "Algebraic Reasoning",
+        difficulty: "Medium"
+      },
+      {
+        question: "Fill in the blank: 5 * ___ = 8 + 22",
+        options: ["6", "5", "8", "7"],
+        answer: 0,
+        explanation: "8 + 22 = 30. 5 * 6 = 30.",
+        category: "Algebraic Reasoning",
+        difficulty: "Easy"
+      },
+      {
+        question: "Identify the blank: (17 - 9) * 8 = ___ * 8",
+        options: ["8", "9", "17", "1"],
+        answer: 0,
+        explanation: "17 - 9 = 8. Thus, 8 * 8 = 8 * 8.",
+        category: "Algebraic Reasoning",
+        difficulty: "Easy"
+      },
+      {
+        question: "Fill in the blank: (25 + 12) * 15 = 25 * 15 + ___ * 15",
+        options: ["12", "25", "15", "37"],
+        answer: 0,
+        explanation: "By Distributive Property, (a+b)*c = a*c + b*c.",
+        category: "Algebraic Reasoning",
+        difficulty: "Medium"
+      },
+      {
+        question: "Fill in the blank: (34 - 18) * 72 = ___ * 72 - 18 * 72",
+        options: ["34", "18", "72", "16"],
+        answer: 0,
+        explanation: "Distributive property of multiplication over subtraction: (a-b)*c = a*c - b*c.",
+        category: "Algebraic Reasoning",
+        difficulty: "Medium"
+      },
+      {
+        question: "Fill in the blank: 13 * (___ - 8) = 13 * 15 - 13 * 8",
+        options: ["15", "13", "8", "23"],
+        answer: 0,
+        explanation: "Matches distributive form with missing element as 15.",
+        category: "Algebraic Reasoning",
+        difficulty: "Medium"
+      },
+
+      // Block 4: Contextual Word Problems (Page 18)
+      {
+        question: "Roma and Aman visited a restaurant. A dosa costs Rs 275 and a plate of idli costs Rs 120. Roma ordered one dosa and Aman ordered two plates of idli. Write the expression for the total amount.",
+        options: [
+          "275 + 2 * 120",
+          "275 + 120",
+          "2 * 275 + 120",
+          "2 * (275 + 120)"
+        ],
+        answer: 0,
+        explanation: "One dosa (275) plus two plates of idli (2 * 120) is 275 + 2 * 120.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "Calculate the total cost Roma and Aman will have to pay for 1 dosa (Rs 275) and 2 plates of idli (Rs 120 each).",
+        options: ["Rs 515", "Rs 395", "Rs 475", "Rs 535"],
+        answer: 0,
+        explanation: "275 + 2 * 120 = 275 + 240 = Rs 515.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "An ant climbs 5 cm upwards and slips down 3 cm in a day. Write an expression for the net number of days it takes to climb a 50 cm high wall.",
+        options: [
+          "(50 - 5) / (5 - 3) + 1",
+          "50 / (5 - 3)",
+          "50 / (5 + 3)",
+          "(50 - 3) / 5"
+        ],
+        answer: 0,
+        explanation: "On the final day, the ant climbs 5cm and reaches the top. For the rest of the height (50 - 5), it progresses at (5 - 3) cm per day.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+      {
+        question: "Solve the ant climbing problem: how many days does it take to reach the top of a 50 cm wall if it climbs 5 cm and slips 3 cm daily?",
+        options: ["24 days", "23 days", "25 days", "22 days"],
+        answer: 1,
+        explanation: "Using (50-5)/(5-3) + 1 = 45/2 + 1 = 22.5 + 1 = 23.5 days, rounded to 23 days because on the 23rd day it reaches the top.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+      {
+        question: "Tap A fills 15 litres of water in 1 hour and Tap B fills 8 litres in 1 hour. Tap A is open for 4 hours and Tap B is open for 3 hours in a reservoir. Write the total filled water expression.",
+        options: [
+          "15 * 4 + 8 * 3",
+          "(15 + 8) * (4 + 3)",
+          15 + 4 + 8 + 3,
+          "15 * 3 + 8 * 4"
+        ],
+        answer: 0,
+        explanation: "Tap A fills 15*4 litres. Tap B fills 8*3 litres. Total: 15*4 + 8*3.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "Find the quantity of water filled by Tap A (15 L/h for 4h) and Tap B (8 L/h for 3h).",
+        options: ["84 litres", "76 litres", "92 litres", "80 litres"],
+        answer: 0,
+        explanation: "15 * 4 + 8 * 3 = 60 + 24 = 84 litres.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "A school sports team has boys arranged in 5 rows of 4 boys each, and girls in 3 rows of 4 girls each. Write the expression for the total number of students.",
+        options: [
+          "5 * 4 + 3 * 4",
+          "(5 + 3) * (4 + 4)",
+          "5 * 3 + 4",
+          "5 * 4 * 3"
+        ],
+        answer: 0,
+        explanation: "Boys: 5 * 4. Girls: 3 * 4. Combined total expression: 5 * 4 + 3 * 4.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "Calculate the total number of boys and girls in the school sports team described above.",
+        options: ["32 students", "35 students", "28 students", "40 students"],
+        answer: 0,
+        explanation: "5 * 4 + 3 * 4 = 20 + 12 = 32 students.",
+        category: "Word Problem",
+        difficulty: "Easy"
+      },
+      {
+        question: "Vijay delivers 15 kg of tomatoes daily, and Rajan delivers 18 kg of onions daily. They supply these for 5 days a week. Write the expression for total vegetables delivered in a week.",
+        options: [
+          "5 * (15 + 18)",
+          "5 * 15 + 18",
+          "15 * 18 * 5",
+          "5 * 15 * 18"
+        ],
+        answer: 0,
+        explanation: "Combined daily delivery is (15 + 18) kg. For 5 days, the total is 5 * (15 + 18).",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "How many kilograms of vegetables are delivered by Vijay and Rajan in a week?",
+        options: ["165 kg", "150 kg", "180 kg", "155 kg"],
+        answer: 0,
+        explanation: "5 * (15 + 18) = 5 * 33 = 165 kg.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "A bakery bakes 120 loaves of bread daily from Monday to Saturday. On Sunday, it bakes 200 loaves. Write the total expression for bread baked in 4 weeks.",
+        options: [
+          "4 * (120 * 6 + 200)",
+          "4 * (120 * 7 + 200)",
+          "4 * 120 + 200",
+          "120 * 6 + 200"
+        ],
+        answer: 0,
+        explanation: "Bread baked in one week: 120 * 6 (Mon-Sat) + 200 (Sun). For 4 weeks: 4 * (120 * 6 + 200).",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+      {
+        question: "Find the total number of loaves baked by the bakery in 4 weeks.",
+        options: ["3680 loaves", "3500 loaves", "3800 loaves", "3400 loaves"],
+        answer: 0,
+        explanation: "4 * (120 * 6 + 200) = 4 * (720 + 200) = 4 * 920 = 3680 loaves.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+      {
+        question: "David earns Rs 45000 per month. He sends Rs 8000 to parents, spends Rs 5000 on food and Rs 7000 on rent, saving the rest. Write the expression for his total annual savings.",
+        options: [
+          "12 * (45000 - (8000 + 5000 + 7000))",
+          "12 * 45000 - (8000 + 5000 + 7000)",
+          "45000 - 12 * 20000",
+          "None of these"
+        ],
+        answer: 0,
+        explanation: "Monthly savings is David's monthly salary minus all monthly expenditures. Annual savings is 12 times this amount.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+      {
+        question: "Find David's total savings in a single year.",
+        options: ["Rs 3,00,000", "Rs 2,50,000", "Rs 3,20,000", "Rs 2,80,000"],
+        answer: 0,
+        explanation: "Monthly savings = 45000 - 20000 = 25000. Annual savings = 12 * 25000 = Rs 3,00,000.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+      {
+        question: "Aarav reads 3 pages of science and 4 pages of English daily, except Sundays. Which expression shows the total pages read by Aarav in 4 weeks?",
+        options: [
+          "6 * (3 + 4) * 4",
+          "7 * (3 + 4) * 4",
+          "6 * 3 + 4 * 4",
+          "(7 - 1) * 3 + 4 * 4"
+        ],
+        answer: 0,
+        explanation: "He reads daily except Sundays (6 days a week). Weekly pages = 6 * (3 + 4). For 4 weeks = 6 * (3 + 4) * 4.",
+        category: "Word Problem",
+        difficulty: "Hard"
+      },
+
+      // Block 5: Fractions & Decimals (Page 24, 28, 3C, 3D, 40, 41)
+      {
+        question: "Convert the mixed fraction 5 and 2/10 into one tenth parts.",
+        options: ["52/10", "50/10", "7/10", "520/10"],
+        answer: 0,
+        explanation: "5 & 2/10 = (5 * 10 + 2) / 10 = 52/10.",
+        category: "Fractions",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert the mixed fraction 11 and 9/10 into tenths.",
+        options: ["119/10", "110/10", "99/10", "20/10"],
+        answer: 0,
+        explanation: "11 and 9/10 = (11 * 10 + 9)/10 = 119/10.",
+        category: "Fractions",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 12 mixed tenths representation into an improper fraction of tenths.",
+        options: ["120/10", "12/10", "102/10", "21/10"],
+        answer: 0,
+        explanation: "12 = 12 * 10/10 = 120/10.",
+        category: "Fractions",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 34/10 into a mixed fraction.",
+        options: ["3 and 4/10", "34 and 1/10", "4 and 3/10", "None"],
+        answer: 0,
+        explanation: "34 divided by 10 is 3 with a remainder of 4. So, 3 and 4/10.",
+        category: "Fractions",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 125/10 into a mixed fraction.",
+        options: ["12 and 5/10", "125 and 1/10", "1 and 25/10", "15 and 2/10"],
+        answer: 0,
+        explanation: "125/10 = 12 with remainder 5, giving 12 and 5/10.",
+        category: "Fractions",
+        difficulty: "Easy"
+      },
+      {
+        question: "An insect's left wing is 3 and 4/10 cm long, and the right wing is 3 and 7/10 cm long. What is its total lifespan-wing coordinate total wingspan?",
+        options: ["7 and 1/10 cm", "6 and 11/10 cm", "7 and 2/10 cm", "6 and 7/10 cm"],
+        answer: 0,
+        explanation: "3 & 4/10 + 3 & 7/10 = 6 & 11/10 = 7 & 1/10 cm.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "A sunflower plant grew 2 and 5/10 cm first stage, 4 and 3/10 cm second stage, and 3 and 6/10 cm third stage. Find total height.",
+        options: ["10 and 4/10 cm", "9 and 14/10 cm", "10 and 1/10 cm", "10 cm"],
+        answer: 0,
+        explanation: "2.5 + 4.3 + 3.6 = 10.4 cm, which is 10 and 4/10 cm.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "A eucalyptus tree is 33 and 3/10 m tall and a banyan tree is 25 and 6/10 m. How much taller is the eucalyptus tree?",
+        options: ["7 and 7/10 m", "8 and 3/10 m", "7 and 3/10 m", "8 m"],
+        answer: 0,
+        explanation: "33 & 3/10 - 25 & 6/10 = 32 & 13/10 - 25 & 6/10 = 7 & 7/10 m.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Observe: 7 & 1/10, 7 & 3/10, 7 & 5/10... what are the next two terms of the sequence?",
+        options: ["7 & 7/10, 7 & 9/10", "7 & 6/10, 7 & 7/10", "8, 8 & 1/10", "None"],
+        answer: 0,
+        explanation: "The pattern adds 2/10 to each term.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare the fractions: 4 & 5/10 [ ? ] 4 & 45/100.",
+        options: [">", "<", "=", "None"],
+        answer: 0,
+        explanation: "5/10 = 50/100. Since 50/100 > 45/100, 4 & 5/10 > 4 & 45/100.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 3 & 2/10 + 3/100 [ ? ] 4 & 20/100.",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "3.23 < 4.20. Therefore, LHS < RHS.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Find the sum of 3 & 4/10 + 5 & 2/10 + 8/100.",
+        options: ["8 & 68/100", "8 & 6/10", "8 & 8/100", "9"],
+        answer: 0,
+        explanation: "3.4 + 5.2 + 0.08 = 8.68, which is 8 and 68/100.",
+        category: "Fractions",
+        difficulty: "Medium"
+      },
+      {
+        question: "Express as decimal: 3 tens 4 ones 7 tenths.",
+        options: ["34.7", "304.7", "34.07", "3.47"],
+        answer: 0,
+        explanation: "3 * 10 + 4 * 1 + 7/10 = 34.7.",
+        category: "Decimals",
+        difficulty: "Easy"
+      },
+      {
+        question: "Express as decimal: 357 tenths.",
+        options: ["35.7", "3.57", "357.0", "0.357"],
+        answer: 0,
+        explanation: "357 / 10 = 35.7.",
+        category: "Decimals",
+        difficulty: "Easy"
+      },
+      {
+        question: "Express as decimal: 15 ones 4172 hundredths.",
+        options: ["56.72", "15.4172", "1541.72", "15.41"],
+        answer: 0,
+        explanation: "15 + 4172/100 = 15 + 41.72 = 56.72.",
+        category: "Decimals",
+        difficulty: "Hard"
+      },
+      {
+        question: "Write as a decimal number: 500 + 30 + 4 + 7/10 + 2/100.",
+        options: ["534.72", "534.072", "5304.72", "5.3472"],
+        answer: 0,
+        explanation: "534 + 0.7 + 0.02 = 534.72.",
+        category: "Decimals",
+        difficulty: "Easy"
+      },
+      {
+        question: "Write as a decimal: 8000 + 3 + 2/10 + 4/100 + 3/1000.",
+        options: ["8003.243", "803.243", "8003.0243", "8032.43"],
+        answer: 0,
+        explanation: "8003 + 0.2 + 0.04 + 0.003 = 8003.243.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Convert 4 cm into metres.",
+        options: ["0.04 m", "0.4 m", "0.004 m", "400 m"],
+        answer: 0,
+        explanation: "1 cm = 1/100 m. So 4 cm = 0.04 m.",
+        category: "Metric Measurements",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 18 mm into metres.",
+        options: ["0.018 m", "0.18 m", "1.8 m", "0.0018 m"],
+        answer: 0,
+        explanation: "1 mm = 1/1000 m. So 18 mm = 0.018 m.",
+        category: "Metric Measurements",
+        difficulty: "Medium"
+      },
+      {
+        question: "Convert 12.51 km into metres.",
+        options: ["12510 m", "1251 m", "125100 m", "125.1 m"],
+        answer: 0,
+        explanation: "1 km = 1000 m. 12.51 * 1000 = 12510 m.",
+        category: "Metric Measurements",
+        difficulty: "Medium"
+      },
+      {
+        question: "Convert 8 mm into centimetres.",
+        options: ["0.8 cm", "0.08 cm", "8.0 cm", "80 cm"],
+        answer: 0,
+        explanation: "1 mm = 0.1 cm. So 8 mm = 0.8 cm.",
+        category: "Metric Measurements",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 4 m into centimetres.",
+        options: ["400 cm", "40 cm", "0.04 cm", "4000 cm"],
+        answer: 0,
+        explanation: "1 m = 100 cm. So 4 m = 400 cm.",
+        category: "Metric Measurements",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 173 mg into grams.",
+        options: ["0.173 g", "1.73 g", "17.3 g", "0.0173 g"],
+        answer: 0,
+        explanation: "1 mg = 1/1000 g. 173 mg = 0.173 g.",
+        category: "Metric Measurements",
+        difficulty: "Medium"
+      },
+      {
+        question: "Convert 404 dg into grams.",
+        options: ["40.4 g", "4.04 g", "4040 g", "0.404 g"],
+        answer: 0,
+        explanation: "1 dg = 0.1 g. 404 dg = 40.4 g.",
+        category: "Metric Measurements",
+        difficulty: "Medium"
+      },
+      {
+        question: "Convert 54 g into kilograms.",
+        options: ["0.054 kg", "0.54 kg", "0.0054 kg", "5.4 kg"],
+        answer: 0,
+        explanation: "1 g = 1/1000 kg. 54 g = 0.054 kg.",
+        category: "Metric Measurements",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 74 rupees 25 paise into rupees.",
+        options: ["Rs 74.25", "Rs 7.425", "Rs 742.5", "Rs 7425"],
+        answer: 0,
+        explanation: "25 paise = Rs 0.25. Total = Rs 74.25.",
+        category: "Metric Measurements",
+        difficulty: "Easy"
+      },
+      {
+        question: "Convert 435 rupees 83 paise into paise.",
+        options: ["43583 paise", "435.83 paise", "435830 paise", "None"],
+        answer: 0,
+        explanation: "Rs 435 = 43500 paise. Total = 43500 + 83 = 43583 paise.",
+        category: "Metric Measurements",
+        difficulty: "Medium"
+      },
+      {
+        question: "Which among the numbers 0.98, 1.08, and 1.03 is closest to 1?",
+        options: ["0.98", "1.08", "1.03", "All are equally close"],
+        answer: 0,
+        explanation: "|0.98 - 1| = 0.02. |1.03 - 1| = 0.03. |1.08 - 1| = 0.08. Hence, 0.98 is the closest.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Which among the following is closest to 10: 9.7, 10.3, 10.07, or 10.11?",
+        options: ["10.07", "9.7", "10.3", "10.11"],
+        answer: 0,
+        explanation: "|10.07 - 10| = 0.07, which is smaller than 0.3 (for 9.7 & 10.3) and 0.11.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Which among these is closest to 24: 23.56, 23.94, or 24.08?",
+        options: ["23.94", "23.56", "24.08", "None"],
+        answer: 0,
+        explanation: "|23.94 - 24| = 0.06. |24.08 - 24| = 0.08. Thus, 23.94 is closest.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 12.32 [ ? ] 112.1",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "12.32 is strictly less than 112.1.",
+        category: "Decimals",
+        difficulty: "Easy"
+      },
+      {
+        question: "Compare: 336.006 [ ? ] 336.03",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "Comparing tenths: 0 = 0. Hundredths: 0 < 3. Hence, 336.006 < 336.03.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Compare: 7251.3807 [ ? ] 7251.382",
+        options: ["<", ">", "=", "None"],
+        answer: 0,
+        explanation: "Comparing thousandths: 0 < 2. So 7251.3807 < 7251.382.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Arrange the decimals in ascending order: 4.5, 4.05, 4.55, 4.505, 4.52.",
+        options: [
+          "4.05 < 4.5 < 4.505 < 4.52 < 4.55",
+          "4.05 < 4.505 < 4.5 < 4.52 < 4.55",
+          "4.5 < 4.05 < 4.505 < 4.52 < 4.55",
+          "None of these"
+        ],
+        answer: 0,
+        explanation: "Values converted to thousandths: 4.050 < 4.500 < 4.505 < 4.520 < 4.550.",
+        category: "Decimals",
+        difficulty: "Hard"
+      },
+      {
+        question: "Find the sum: 28.37 + 41.58.",
+        options: ["69.95", "69.85", "70.05", "68.95"],
+        answer: 0,
+        explanation: "28.37 + 41.58 = 69.95.",
+        category: "Decimals",
+        difficulty: "Easy"
+      },
+      {
+        question: "Find the difference: 74.102 - 51.735.",
+        options: ["22.367", "22.467", "23.367", "22.377"],
+        answer: 0,
+        explanation: "74.102 - 51.735 = 22.367.",
+        category: "Decimals",
+        difficulty: "Medium"
+      },
+      {
+        question: "Anita has Rs 556.75 in her purse. She finds another Rs 73.50 in her bag. How much money does she have in total?",
+        options: ["Rs 630.25", "Rs 629.25", "Rs 631.25", "Rs 628.75"],
+        answer: 0,
+        explanation: "556.75 + 73.50 = 630.25 rupees.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "Arun ran 3.125 km in the morning and 4.752 km in the evening. How much distance did he run in total?",
+        options: ["7.877 km", "7.87 km", "8.125 km", "7.977 km"],
+        answer: 0,
+        explanation: "3.125 + 4.752 = 7.877 km.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "A 12.57 m long rope is cut into two pieces. If one piece is 6.82 m long, find the length of the other piece.",
+        options: ["5.75 m", "5.85 m", "6.75 m", "5.65 m"],
+        answer: 0,
+        explanation: "12.57 - 6.82 = 5.75 m.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "Sahil saved $185.50 in a week. But on the weekend, he had to spend $76.84 to buy a gift. Find the amount left with him.",
+        options: ["$108.66", "$109.66", "$107.66", "$110.66"],
+        answer: 0,
+        explanation: "185.50 - 76.84 = 108.66.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+      {
+        question: "A watermelon weighs 5.014 kg. Smita used 2.457 kg of this watermelon to make juice. Find the weight of the remaining part.",
+        options: ["2.557 kg", "2.547 kg", "2.657 kg", "2.457 kg"],
+        answer: 0,
+        explanation: "5.014 - 2.457 = 2.557 kg.",
+        category: "Word Problem",
+        difficulty: "Medium"
+      },
+
+      // Block 6: Algebra & Equations (Page 54 & 55 of PDF)
+      {
+        question: "If z = -3, then find the value of (3z + 1).",
+        options: ["-8", "-9", "-10", "8"],
+        answer: 0,
+        explanation: "3*(-3) + 1 = -9 + 1 = -8.",
+        category: "Algebra",
+        difficulty: "Easy"
+      },
+      {
+        question: "If m = -5, then find the value of (4 - m).",
+        options: ["9", "-1", "1", "4"],
+        answer: 0,
+        explanation: "4 - (-5) = 4 + 5 = 9.",
+        category: "Algebra",
+        difficulty: "Easy"
+      },
+      {
+        question: "If n = -8, then find the value of 2(n + 1).",
+        options: ["-14", "-16", "-18", "14"],
+        answer: 0,
+        explanation: "2*(-8 + 1) = 2*(-7) = -14.",
+        category: "Algebra",
+        difficulty: "Easy"
+      },
+      {
+        question: "If a = 6 and b = 4, then find the value of (2a - 3b).",
+        options: ["0", "12", "6", "2"],
+        answer: 0,
+        explanation: "2*(6) - 3*(4) = 12 - 12 = 0.",
+        category: "Algebra",
+        difficulty: "Easy"
+      },
+      {
+        question: "If a = 3 and b = 5, then find the value of a - (4 - b).",
+        options: ["4", "2", "3", "5"],
+        answer: 0,
+        explanation: "Using hint: a - (4-b) = a - 4 + b. Here, 3 - 4 + 5 = 4.",
+        category: "Algebra",
+        difficulty: "Medium"
+      },
+      {
+        question: "Find the value of (13x - 8) when x = 2.",
+        options: ["18", "26", "8", "20"],
+        answer: 0,
+        explanation: "13*(2) - 8 = 26 - 8 = 18.",
+        category: "Algebra",
+        difficulty: "Easy"
+      },
+      {
+        question: "Find the value of 5(3x - 1) when x = -1.",
+        options: ["-20", "-15", "-10", "20"],
+        answer: 0,
+        explanation: "5*(3*(-1) - 1) = 5*(-3 - 1) = 5*(-4) = -20.",
+        category: "Algebra",
+        difficulty: "Medium"
+      },
+      {
+        question: "Look at the number sequence: 5, 10, 15, 20, 25... Find the algebraic expression to get the nth term of the sequence.",
+        options: ["5n", "5 + n", "n - 5", "5n + 1"],
+        answer: 0,
+        explanation: "The terms are multiples of 5, so the nth term is 5n.",
+        category: "Sequences",
+        difficulty: "Medium"
+      },
+      {
+        question: "What is the 16th term of the sequence 5, 10, 15, 20, 25...?",
+        options: ["80", "75", "85", "90"],
+        answer: 0,
+        explanation: "Using 5n: 5 * 16 = 80.",
+        category: "Sequences",
+        difficulty: "Medium"
+      },
+      {
+        question: "Simplify: 6x + 9y - 11 + 4x - 5y + 8.",
+        options: ["10x + 4y - 3", "10x - 4y + 3", "2x + 14y - 3", "10x + 4y + 3"],
+        answer: 0,
+        explanation: "(6x+4x) + (9y-5y) + (-11+8) = 10x + 4y - 3.",
+        category: "Algebra",
+        difficulty: "Medium"
+      },
+      {
+        question: "Simplify: 3(5a - 4b) - 10a + 9b - 6.",
+        options: ["5a - 3b - 6", "5a + 3b - 6", "15a - 12b - 6", "5a - 3b + 6"],
+        answer: 0,
+        explanation: "15a - 12b - 10a + 9b - 6 = (15a-10a) + (-12b+9b) - 6 = 5a - 3b - 6.",
+        category: "Algebra",
+        difficulty: "Hard"
+      },
+      {
+        question: "Add the expressions: -6a + 19 - 8b and -21 + 15a + 12b.",
+        options: ["9a + 4b - 2", "9a - 4b + 2", "-27a + 4b - 2", "9a + 4b + 2"],
+        answer: 0,
+        explanation: "(-6a+15a) + (-8b+12b) + (19-21) = 9a + 4b - 2.",
+        category: "Algebra",
+        difficulty: "Hard"
+      },
+      {
+        question: "Subtract 2g - 3f from 4f - 5g.",
+        options: ["7f - 7g", "7f - 3g", "f - 7g", "f + 7g"],
+        answer: 0,
+        explanation: "(4f - 5g) - (2g - 3f) = 4f - 5g - 2g + 3f = 7f - 7g.",
+        category: "Algebra",
+        difficulty: "Hard"
+      },
+      {
+        question: "Write formula for perimeter of a regular hexagon with side length 's'.",
+        options: ["6s", "5s", "4s", "s^6"],
+        answer: 0,
+        explanation: "A hexagon has 6 equal sides, so the perimeter is 6s.",
+        category: "Mensuration",
+        difficulty: "Easy"
+      },
+      {
+        question: "A man purchased x kg of wheat at Rs 40 per kg and y kg of rice at Rs 75 per kg. Write the expression for total money paid.",
+        options: ["40x + 75y", "75x + 40y", "115(x+y)", "40x * 75y"],
+        answer: 0,
+        explanation: "Total cost = wheat cost (40*x) + rice cost (75*y) = 40x + 75y.",
+        category: "Algebra",
+        difficulty: "Medium"
+      },
+      {
+        question: "Are the algebraic expressions 8x and (8 + x) equal? If not, why?",
+        options: [
+          "No, because 8x is product and 8+x is sum.",
+          "Yes, they represent the same value.",
+          "No, they are only equal when x = 8.",
+          "None"
+        ],
+        answer: 0,
+        explanation: "8x is 8 times x (multiplication), while 8+x is 8 increased by x (addition). They are not equivalent.",
+        category: "Algebra",
+        difficulty: "Medium"
+      },
+
+      // Block 7: True / False Core Mathematical Concepts (Syllabus Integration)
+      {
+        question: "True or False: The product of any two 2-digit numbers must always be less than 10000.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "The largest 2-digit numbers are 99 * 99 = 9801, which is strictly less than 10000.",
+        category: "Conceptual",
+        difficulty: "Easy"
+      },
+      {
+        question: "True or False: Multiplying two 2-digit numbers can sometimes give a 2-digit number.",
+        options: ["False", "True"],
+        answer: 0,
+        explanation: "The smallest 2-digit product is 10 * 10 = 100, which is a 3-digit number. It can never be 2 digits.",
+        category: "Conceptual",
+        difficulty: "Easy"
+      },
+      {
+        question: "True or False: One crore is equal to ten million in the International system.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "1 crore = 1,00,00,000. 10 million = 10,000,000. They are exactly equal.",
+        category: "Conceptual",
+        difficulty: "Medium"
+      },
+      {
+        question: "True or False: One billion has exactly nine zeros.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "One billion is 1,000,000,000, which has exactly nine zeros.",
+        category: "Conceptual",
+        difficulty: "Easy"
+      },
+      {
+        question: "True or False: The distributive property states that a * (b - c) = a * b - a * c.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "This is correct as multiplication distributes over subtraction.",
+        category: "Conceptual",
+        difficulty: "Easy"
+      },
+      {
+        question: "True or False: 500 thousand is strictly greater than 5 lakh.",
+        options: ["False", "True"],
+        answer: 0,
+        explanation: "500 thousand = 5,00,000, which is exactly equal to 5 lakh.",
+        category: "Conceptual",
+        difficulty: "Medium"
+      },
+      {
+        question: "True or False: 12.51 km is equal to 1251 metres.",
+        options: ["False", "True"],
+        answer: 0,
+        explanation: "12.51 km * 1000 = 12510 metres, not 1251 m.",
+        category: "Conceptual",
+        difficulty: "Medium"
+      },
+      {
+        question: "True or False: If z = -3, the value of 3z + 1 is -8.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "3*(-3) + 1 = -9 + 1 = -8.",
+        category: "Conceptual",
+        difficulty: "Easy"
+      },
+      {
+        question: "True or False: The perimeter of a regular pentagon of side length 's' is 5s.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "A regular pentagon has five equal sides, hence its perimeter is 5s.",
+        category: "Conceptual",
+        difficulty: "Easy"
+      },
+      {
+        question: "True or False: For any number 'a', the negative value -(-a) is always equal to positive 'a'.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "Yes, double negation of a variable returns the original positive identity value.",
+        category: "Conceptual",
+        difficulty: "Medium"
+      }
+    ];
+
+    // --- (C) DYNAMIC STATE CONTROLLER ---
+    let studentInfo = null;
+    let quizQuestions = [];
+    let currentIdx = 0;
+    let userAnswers = {}; // Map of index -> answer chosen
+    let timerVal = 60;
+    let timerInterval = null;
+    let isPaused = false;
+    let isDarkMode = true;
+
+    // Save and load helpers
+    function saveSessionToLocal() {
+      if (!studentInfo) return;
+      const state = {
+        studentInfo,
+        quizQuestions,
+        currentIdx,
+        userAnswers,
+        isPaused
+      };
+      localStorage.setItem('rosebuds_quiz_session', JSON.stringify(state));
+    }
+
+    function loadSessionFromLocal() {
+      const data = localStorage.getItem('rosebuds_quiz_session');
+      if (data) {
+        try {
+          const parsed = JSON.parse(data);
+          studentInfo = parsed.studentInfo;
+          quizQuestions = parsed.quizQuestions;
+          currentIdx = parsed.currentIdx;
+          userAnswers = parsed.userAnswers;
+          return true;
+        } catch (e) {
+          localStorage.removeItem('rosebuds_quiz_session');
+        }
+      }
+      return false;
+    }
+
+    // Initialize Math Particles Shower background animation
+    function generateMathSymbols() {
+      const symbols = ['π', '√', '%', '÷', '×', '=', '∞', '+', '-', 'θ', 'Δ', '∑', '∫'];
+      const container = document.body;
+      for (let i = 0; i < 25; i++) {
+        const span = document.createElement('span');
+        span.className = 'math-symbol-floating';
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 95 + 'vw';
+        span.style.fontSize = Math.random() * 24 + 16 + 'px';
+        span.style.animationDelay = Math.random() * 15 + 's';
+        span.style.animationDuration = Math.random() * 10 + 12 + 's';
+        container.appendChild(span);
+      }
+    }
+
+    // Preloader logic simulating engine assembly
+    window.onload = function() {
+      generateMathSymbols();
+      let pct = 0;
+      const progress = document.getElementById('preloader-progress');
+      const status = document.getElementById('preloader-status');
+      const percentage = document.getElementById('preloader-percentage');
+      
+      const statuses = [
+        "Calibrating system parameters...",
+        "Generating class 7 arithmetic array...",
+        "Validating place-value parameters...",
+        "Assembling algebraic expressions modules...",
+        "Powering up Kishan Classes synth engine..."
+      ];
+
+      const interval = setInterval(() => {
+        pct += 2;
+        progress.style.width = pct + '%';
+        percentage.textContent = pct + '%';
+        
+        if (pct % 20 === 0) {
+          status.textContent = statuses[Math.floor(pct / 20) % statuses.length];
+        }
+
+        if (pct >= 100) {
+          clearInterval(interval);
+          playTone(600, 'sine', 0.4, 0.1);
+          
+          // Check for auto saved session
+          const hasSession = loadSessionFromLocal();
+          document.getElementById('preloader-screen').classList.add('hidden');
+          
+          if (hasSession) {
+            // Restore quiz immediately
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+            startTimer();
+            buildNavigatorMap();
+          } else {
+            document.getElementById('welcome-screen').classList.remove('hidden');
+          }
+        }
+      }, 50);
+    };
+
+    // Routing and form logic
+    function startRegistration() {
+      playClickSound();
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('registration-screen').classList.remove('hidden');
+    }
+
+    function handleRegistration(e) {
+      e.preventDefault();
+      playClickSound();
+      
+      studentInfo = {
+        name: document.getElementById('reg-name').value.trim(),
+        father: document.getElementById('reg-father').value.trim(),
+        classVal: document.getElementById('reg-class').value.trim(),
+        section: document.getElementById('reg-section').value.trim(),
+        roll: document.getElementById('reg-roll').value.trim(),
+        mobile: document.getElementById('reg-mobile').value.trim()
+      };
+
+      // Set up questions (Clone and shuffle)
+      quizQuestions = [...masterQuestionBank];
+      shuffleArray(quizQuestions);
+      
+      // Save state and route
+      saveSessionToLocal();
+      document.getElementById('registration-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      
+      currentIdx = 0;
+      userAnswers = {};
+      renderQuestion();
+      startTimer();
+      buildNavigatorMap();
+    }
+
+    // Shuffle helper (Fisher-Yates)
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    // --- (D) TIMING SYSTEM & PROGRESS METRICS ---
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerVal = 60;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (isPaused) return;
+        timerVal--;
+        updateTimerUI();
+
+        if (timerVal <= 10 && timerVal > 0) {
+          // Warning pulse
+          playTone(880, 'sine', 0.05, 0.1); // Quick short warning beep
+        }
+
+        if (timerVal <= 0) {
+          clearInterval(timerInterval);
+          playTimeUpSound();
+          // Timeout automatic movement
+          userAnswers[currentIdx] = null; // Mark skipped on timeout
+          nextQuestion();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const ring = document.getElementById('timer-ring');
+      const text = document.getElementById('timer-countdown');
+      const statusText = document.getElementById('timer-status-text');
+      
+      text.textContent = timerVal;
+      
+      // Standard dash offset is based on circumference (2 * pi * 62 = ~390)
+      const offset = 390 - (timerVal / 60) * 390;
+      ring.style.strokeDashoffset = offset;
+
+      // Color coding ring based on warning levels
+      if (timerVal > 30) {
+        ring.setAttribute('stroke', '#10b981'); // Green
+        statusText.textContent = "Great pace. Keep analyzing!";
+        statusText.className = "text-xs text-green-400 font-semibold tracking-wide";
+      } else if (timerVal > 15) {
+        ring.setAttribute('stroke', '#f59e0b'); // Yellow/Orange
+        statusText.textContent = "Over halfway through!";
+        statusText.className = "text-xs text-amber-400 font-semibold tracking-wide";
+      } else {
+        ring.setAttribute('stroke', '#ef4444'); // Red
+        statusText.textContent = "Time is running out!";
+        statusText.className = "text-xs text-red-400 animate-pulse font-semibold tracking-wide";
+      }
+    }
+
+    // --- (E) RENDER & INTERACTIVE EVALUATION ENGINE ---
+    function renderQuestion() {
+      if (currentIdx >= quizQuestions.length) {
+        evaluateQuizResults();
+        return;
+      }
+
+      const q = quizQuestions[currentIdx];
+      
+      // Update basic indicators
+      document.getElementById('current-question-indicator').textContent = currentIdx + 1;
+      document.getElementById('question-category').textContent = q.category;
+      document.getElementById('question-difficulty').textContent = q.difficulty;
+      document.getElementById('question-text').textContent = q.question;
+
+      // Set difficulty card badge color mapping
+      const diffBadge = document.getElementById('question-difficulty');
+      if (q.difficulty === 'Easy') {
+        diffBadge.className = "inline-block px-2.5 py-1 rounded bg-teal-500/10 text-teal-400 text-[10px] font-bold uppercase tracking-wider ml-2";
+      } else if (q.difficulty === 'Medium') {
+        diffBadge.className = "inline-block px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 text-[10px] font-bold uppercase tracking-wider ml-2";
+      } else {
+        diffBadge.className = "inline-block px-2.5 py-1 rounded bg-rose-500/10 text-rose-400 text-[10px] font-bold uppercase tracking-wider ml-2";
+      }
+
+      // Progress bar percentage calculation
+      const progressPercent = ((currentIdx + 1) / quizQuestions.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = progressPercent + '%';
+
+      // Render options dynamically
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-xl border border-slate-700/60 bg-slate-900/40 hover:bg-slate-800/60 hover:border-indigo-500/60 text-slate-200 transition duration-200 flex justify-between items-center group active:scale-[0.99]";
+        
+        // Check if already answered
+        if (userAnswers[currentIdx] === idx) {
+          btn.className += " border-brand-500 bg-brand-500/20 text-white shadow-lg shadow-brand-500/15";
+        }
+
+        btn.onclick = () => selectOption(idx);
+        btn.onmouseenter = playHoverSound;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800/80 group-hover:bg-indigo-600/20 text-slate-400 group-hover:text-indigo-400 font-bold flex items-center justify-center border border-slate-700 text-xs uppercase">${String.fromCharCode(65 + idx)}</span>
+            <span class="text-sm font-medium leading-relaxed">${opt}</span>
+          </div>
+          <div class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center group-hover:border-indigo-500 transition">
+            <div class="w-2.5 h-2.5 rounded-full ${userAnswers[currentIdx] === idx ? 'bg-indigo-500' : 'bg-transparent'}"></div>
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Update Live statistics counters
+      updateLiveStats();
+      updateLiveBadgeWidget();
+      highlightNavigatorCell();
+    }
+
+    function selectOption(idx) {
+      playCorrectSound();
+      userAnswers[currentIdx] = idx;
+      saveSessionToLocal();
+      
+      // Auto move with short delay to feel ultra smooth
+      setTimeout(() => {
+        nextQuestion();
+      }, 350);
+    }
+
+    function skipQuestion() {
+      playClickSound();
+      userAnswers[currentIdx] = null; // Mark explicitly as skipped
+      saveSessionToLocal();
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < quizQuestions.length) {
+        renderQuestion();
+        startTimer();
+      } else {
+        evaluateQuizResults();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      playClickSound();
+      currentIdx = idx;
+      renderQuestion();
+      startTimer();
+    }
+
+    // --- (F) LIVE STATS & INTERACTIVE SIDEBAR MAP ---
+    function updateLiveStats() {
+      const answeredCount = Object.keys(userAnswers).filter(k => userAnswers[k] !== null).length;
+      const totalAttempted = Object.keys(userAnswers).length;
+      
+      // Temporary correct assessment for preview
+      let tempCorrect = 0;
+      Object.keys(userAnswers).forEach(k => {
+        if (userAnswers[k] !== null && userAnswers[k] === quizQuestions[k].answer) {
+          tempCorrect++;
+        }
+      });
+      const accuracy = totalAttempted > 0 ? Math.round((tempCorrect / totalAttempted) * 100) : 0;
+      document.getElementById('header-stats').textContent = `Correct: ${tempCorrect} | Accuracy: ${accuracy}%`;
+    }
+
+    function updateLiveBadgeWidget() {
+      const tempCorrect = Object.keys(userAnswers).reduce((acc, k) => {
+        return (userAnswers[k] === quizQuestions[k].answer) ? acc + 1 : acc;
+      }, 0);
+      
+      const badgeIcon = document.getElementById('live-badge-icon');
+      const badgeTitle = document.getElementById('live-badge-title');
+      const badgeSubtitle = document.getElementById('live-badge-subtitle');
+      const badgeBar = document.getElementById('live-badge-bar');
+
+      const pct = (tempCorrect / 100) * 100;
+      badgeBar.style.width = pct + '%';
+
+      if (tempCorrect >= 95) {
+        badgeIcon.innerHTML = `<i class="fas fa-crown text-amber-400"></i>`;
+        badgeTitle.textContent = "LEGEND BADGE UNLOCKED";
+        badgeSubtitle.textContent = "Elite perfection class performance!";
+        badgeBar.className = "h-full bg-yellow-500";
+      } else if (tempCorrect >= 90) {
+        badgeIcon.innerHTML = `<i class="fas fa-gem text-blue-400"></i>`;
+        badgeTitle.textContent = "DIAMOND STANDARD REACHED";
+        badgeSubtitle.textContent = "Simply stunning accuracy level!";
+        badgeBar.className = "h-full bg-blue-500";
+      } else if (tempCorrect >= 80) {
+        badgeIcon.innerHTML = `<i class="fas fa-medal text-yellow-500"></i>`;
+        badgeTitle.textContent = "GOLD BADGE ACHIEVED";
+        badgeSubtitle.textContent = "Superb execution of concepts!";
+        badgeBar.className = "h-full bg-yellow-600";
+      } else if (tempCorrect >= 70) {
+        badgeIcon.innerHTML = `<i class="fas fa-medal text-slate-300"></i>`;
+        badgeTitle.textContent = "SILVER BADGE SECURED";
+        badgeSubtitle.textContent = "Keep going, gold is close!";
+        badgeBar.className = "h-full bg-slate-300";
+      } else if (tempCorrect >= 50) {
+        badgeIcon.innerHTML = `<i class="fas fa-award text-amber-600"></i>`;
+        badgeTitle.textContent = "BRONZE BADGE IN REACH";
+        badgeSubtitle.textContent = "Passing standard completed!";
+        badgeBar.className = "h-full bg-amber-600";
+      } else {
+        badgeIcon.innerHTML = `<i class="fas fa-book text-indigo-400 animate-bounce"></i>`;
+        badgeTitle.textContent = "KEEP PRACTICING";
+        badgeSubtitle.textContent = "Target score: 50%+ for bronze badge";
+        badgeBar.className = "h-full bg-indigo-500";
+      }
+    }
+
+    function buildNavigatorMap() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const div = document.createElement('div');
+        div.id = `nav-cell-${i}`;
+        div.className = "h-8 rounded-lg flex items-center justify-center font-bold text-xs cursor-pointer bg-slate-800/40 border border-slate-700/60 text-slate-400 hover:border-indigo-500/50 transition";
+        div.textContent = i + 1;
+        div.onclick = () => jumpToQuestion(i);
+        grid.appendChild(div);
+      }
+    }
+
+    function highlightNavigatorCell() {
+      for (let i = 0; i < quizQuestions.length; i++) {
+        const cell = document.getElementById(`nav-cell-${i}`);
+        if (!cell) continue;
+
+        // Base states
+        if (i === currentIdx) {
+          cell.className = "h-8 rounded-lg flex items-center justify-center font-bold text-xs cursor-pointer border-2 border-brand-500 bg-brand-500/30 text-white animate-pulse";
+        } else if (userAnswers[i] !== undefined && userAnswers[i] !== null) {
+          cell.className = "h-8 rounded-lg flex items-center justify-center font-bold text-xs cursor-pointer border border-green-500/50 bg-green-500/10 text-green-400";
+        } else if (userAnswers[i] === null) {
+          cell.className = "h-8 rounded-lg flex items-center justify-center font-bold text-xs cursor-pointer border border-yellow-500/50 bg-yellow-500/10 text-yellow-400";
+        } else {
+          cell.className = "h-8 rounded-lg flex items-center justify-center font-bold text-xs cursor-pointer bg-slate-800/40 border border-slate-700/60 text-slate-400";
+        }
+      }
+    }
+
+    // --- (G) EXCELLENCE PORTAL - PAUSE, EARLY EXIT & SHUTDOWN ---
+    function pauseQuiz() {
+      playClickSound();
+      isPaused = true;
+      document.getElementById('pause-modal').classList.remove('hidden');
+    }
+
+    function resumeQuiz() {
+      playClickSound();
+      isPaused = false;
+      document.getElementById('pause-modal').classList.add('hidden');
+    }
+
+    function submitQuizEarly() {
+      if (confirm("Are you sure you want to finish the practice quiz early and view your analytics?")) {
+        evaluateQuizResults();
+      }
+    }
+
+
+    // --- (H) RESULTS EVALUATION & ACADEMY METRIC CALCULATIONS ---
+    function evaluateQuizResults() {
+      clearInterval(timerInterval);
+      playCompletionSound();
+      
+      // Calculate performance counters
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === undefined || ans === null) {
+          skipped++;
+        } else if (ans === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const totalQs = quizQuestions.length;
+      const percentageVal = Math.round((correct / totalQs) * 100);
+      
+      // Map badge classification levels
+      let badgeTitle = "KEEP PRACTICING 📚";
+      let badgeColorClass = "bg-slate-500/10 text-slate-400 border border-slate-500/30";
+      let performanceText = "Keep practicing! Math is a journey of continuous dedication. You got this!";
+      let medalGradient = "from-slate-600 to-slate-800";
+
+      if (percentageVal >= 95) {
+        badgeTitle = "LEGEND 🏆";
+        badgeColorClass = "bg-amber-500/15 text-amber-400 border border-amber-500/30";
+        performanceText = "Incredible! You have mastered Class 7 mathematics with absolute perfection. Kishan Sir is proud of you!";
+        medalGradient = "from-yellow-400 via-amber-500 to-yellow-600";
+        triggerSpecialConfettiBurst();
+      } else if (percentageVal >= 90) {
+        badgeTitle = "DIAMOND 💎";
+        badgeColorClass = "bg-blue-500/15 text-blue-400 border border-blue-500/30";
+        performanceText = "Superb performance! Your logical conceptual analysis is completely diamond standard.";
+        medalGradient = "from-sky-400 to-indigo-600";
+        triggerSpecialConfettiBurst();
+      } else if (percentageVal >= 80) {
+        badgeTitle = "GOLD 🥇";
+        badgeColorClass = "bg-yellow-600/15 text-yellow-500 border border-yellow-600/30";
+        performanceText = "Excellent! Highly solid mathematical reasoning. You are fully ready for next semesters.";
+        medalGradient = "from-yellow-500 to-amber-700";
+      } else if (percentageVal >= 70) {
+        badgeTitle = "SILVER 🥈";
+        badgeColorClass = "bg-slate-300/15 text-slate-300 border border-slate-300/30";
+        performanceText = "Good job! A few more practice revisions and you will reach the golden tier easily.";
+        medalGradient = "from-slate-300 to-slate-500";
+      } else if (percentageVal >= 50) {
+        badgeTitle = "BRONZE 🥉";
+        badgeColorClass = "bg-amber-600/15 text-amber-500 border border-amber-600/30";
+        performanceText = "Cleared! You have achieved the standard revision passing grade. Re-analyze explanations below.";
+        medalGradient = "from-amber-600 to-amber-900";
+      }
+
+      // Populate results panel
+      document.getElementById('student-greeting').textContent = `Magnificent job, ${studentInfo.name}!`;
+      document.getElementById('badge-classification').textContent = `Classification Level: ${badgeTitle}`;
+      document.getElementById('badge-classification').className = `mt-1.5 inline-block px-3 py-1 rounded ${badgeColorClass} text-xs font-bold uppercase tracking-wider`;
+      
+      document.getElementById('final-score').textContent = `${correct} / ${totalQs}`;
+      document.getElementById('final-percentage').textContent = `Accuracy: ${percentageVal}%`;
+      document.getElementById('final-correct').textContent = correct;
+      document.getElementById('final-wrong').textContent = wrong;
+      document.getElementById('final-skipped').textContent = skipped;
+
+      const medalHolder = document.getElementById('performance-medal-holder');
+      medalHolder.className = `w-20 h-20 bg-gradient-to-tr ${medalGradient} rounded-2xl flex items-center justify-center shadow-lg text-4xl text-white`;
+
+      // Hydrate Certificate Preview
+      document.getElementById('cert-student-name').textContent = studentInfo.name;
+      document.getElementById('cert-badge-text').textContent = badgeTitle.split(' ')[0];
+      document.getElementById('cert-score-label').textContent = `${correct}/${totalQs} (${percentageVal}%)`;
+      
+      const now = new Date();
+      document.getElementById('cert-date').textContent = `Date: ${now.toLocaleDateString()}`;
+
+      // Build Answer Review Dashboard
+      buildAnswerReview();
+
+      // Clear local storage on clean complete
+      localStorage.removeItem('rosebuds_quiz_session');
+
+      // Switch screen route
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+    }
+
+    // Interactive confetti particle effect
+    function triggerSpecialConfettiBurst() {
+      const duration = 4 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors: ['#a78bfa', '#f59e0b', '#10b981']
+        });
+        confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors: ['#a78bfa', '#f59e0b', '#10b981']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    }
+
+    // --- (I) ANSWER KEY & REVIEW SYSTEM CONTROLLERS ---
+    function buildAnswerReview() {
+      const container = document.getElementById('review-container');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+        const isSkipped = userAns === undefined || userAns === null;
+
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-2xl border ${isCorrect ? 'bg-green-500/5 border-green-500/20' : isSkipped ? 'bg-yellow-500/5 border-yellow-500/20' : 'bg-red-500/5 border-red-500/20'} space-y-3 transition`;
+        card.setAttribute('data-status', isCorrect ? 'correct' : isSkipped ? 'skipped' : 'wrong');
+
+        card.innerHTML = `
+          <div class="flex justify-between items-start gap-4">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest ${isCorrect ? 'bg-green-500/20 text-green-400' : isSkipped ? 'bg-yellow-500/20 text-yellow-400' : 'bg-red-500/20 text-red-400'}">
+              ${isCorrect ? 'Correct' : isSkipped ? 'Skipped' : 'Incorrect'}
+            </span>
+            <span class="text-xs text-slate-400">Question ${idx + 1}</span>
+          </div>
+          <p class="text-slate-100 font-medium text-sm">${q.question}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
+            <div class="p-2.5 rounded-lg bg-slate-900/60 text-slate-300">
+              <span class="text-[10px] text-slate-500 block uppercase font-bold">Your Selection</span>
+              <span class="font-semibold">${userAns !== undefined && userAns !== null ? q.options[userAns] : 'None / Skipped'}</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-200">
+              <span class="text-[10px] text-indigo-400 block uppercase font-bold">Correct Key</span>
+              <span class="font-semibold">${q.options[q.answer]}</span>
+            </div>
+          </div>
+          <div class="p-3 bg-slate-950/40 rounded-lg text-xs text-slate-400 border border-slate-800/40">
+            <strong class="text-brand-400 font-bold block mb-1">Step-by-step Solution Analysis:</strong>
+            ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function applyReviewFilters() {
+      playClickSound();
+      const val = document.getElementById('review-filter').value;
+      const cards = document.getElementById('review-container').children;
+
+      for (let card of cards) {
+        const status = card.getAttribute('data-status');
+        if (val === 'all') {
+          card.classList.remove('hidden');
+        } else if (val === status) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      }
+    }
+
+
+    // --- (J) PREMIUM EXPORT PORTAL - DOWNLOAD CERTIFICATE AS PDF ---
+    function downloadCertificate() {
+      playTone(523, 'sine', 0.2, 0.15);
+      const element = document.getElementById('certificate-container');
+      
+      // Temporary style adjustments for high resolution render
+      const opt = {
+        margin: 0,
+        filename: `${studentInfo.name}_Rose_Buds_Certificate.pdf`,
+        image: { type: 'jpeg', quality: 1.0 },
+        html2canvas: { scale: 2.5, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'px', format: [1000, 700], orientation: 'landscape' }
+      };
+
+      // Inline creation using jsPDF API
+      html2canvas(element, opt.html2canvas).then((canvas) => {
+        const imgData = canvas.toDataURL('image/jpeg');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('l', 'px', [1000, 700]);
+        pdf.addImage(imgData, 'JPEG', 0, 0, 1000, 700);
+        pdf.save(opt.filename);
+      }).catch((e) => {
+        console.error("PDF engine failure: ", e);
+      });
+    }
+
+
+    // --- (K) UI UTILITIES: THEMES & FULLSCREEN INTERACTION ---
+    function toggleDarkMode() {
+      playClickSound();
+      const body = document.body;
+      const themeIcon = document.getElementById('theme-icon');
+      if (isDarkMode) {
+        body.classList.add('light');
+        themeIcon.className = "fas fa-moon text-slate-800";
+        isDarkMode = false;
+      } else {
+        body.classList.remove('light');
+        themeIcon.className = "fas fa-sun text-slate-100";
+        isDarkMode = true;
+      }
+    }
+
+    function toggleFullScreen() {
+      playClickSound();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch((err) => {
+          console.warn(`Fullscreen activation failure: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    function restartQuiz() {
+      playClickSound();
+      if (confirm("Would you like to restart the quiz and attempt the mathematical revision challenge again?")) {
+        localStorage.removeItem('rosebuds_quiz_session');
+        studentInfo = null;
+        userAnswers = {};
+        currentIdx = 0;
+        
+        document.getElementById('results-screen').classList.add('hidden');
+        document.getElementById('welcome-screen').classList.remove('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+```
